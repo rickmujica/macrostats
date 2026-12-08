@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# Expo Simulators session file (holds a device access token)
+.env.eas-simulator

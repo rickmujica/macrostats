@@ -58,6 +58,8 @@
   "scripts": {
     "start": "EXPO_NO_REDIRECT_PAGE=1 expo start --go",
     "start:dev": "expo start --dev-client",
+    "start:tunnel": "EXPO_UNSTABLE_TUNNEL_V2=1 expo start --dev-client --tunnel",
+    "build:sim": "eas build --profile development-simulator --platform all",
     "android": "EXPO_NO_REDIRECT_PAGE=1 expo start --go --android",
     "ios": "EXPO_NO_REDIRECT_PAGE=1 expo start --go --ios",
     "web": "expo start --web",

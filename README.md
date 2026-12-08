@@ -125,6 +125,34 @@ docs/                   Privacy policy (GitHub Pages)
 store/                  Play Store icon, feature graphic and screenshots
 ```
 
+## Cloud simulators (Expo Simulators)
+
+[Expo Simulators](https://docs.expo.dev/eas/simulators/introduction/) runs iOS Simulators and Android Emulators in Expo's cloud, so you (or an AI coding agent) can test the app without a Mac or a local emulator. It needs a paid EAS plan (Starter or higher) and is billed per simulator minute. Check access with:
+
+```bash
+npx eas-cli@latest simulator:availability --json
+```
+
+The app needs a development build made for simulators (AdMob, RevenueCat and the camera don't run in Expo Go). The `development-simulator` profile in `eas.json` builds an unsigned iOS Simulator `.app` and an Android `.apk`:
+
+```bash
+npm run build:sim            # both platforms, or: npx eas-cli build -p ios --profile development-simulator
+```
+
+Static check of a build (no live reload):
+
+```bash
+npx eas-cli@latest simulator:start --platform ios --type agent-device \
+  --build-id <build-id> --max-duration-minutes 30 --name "Check X" --non-interactive
+npx eas-cli@latest simulator:exec npx agent-device@latest snapshot -i
+npx eas-cli@latest simulator:exec npx agent-device@latest screenshot ./shot.png
+npx eas-cli@latest simulator:stop
+```
+
+Live edits with Fast Refresh: run `npm run start:tunnel`, then start the session with `--open-url "macrostats://expo-development-client/?url=<url-encoded tunnel URL>"`. See [Use Fast Refresh with Metro on a remote simulator](https://docs.expo.dev/eas/simulators/how-to/iterate-on-your-code/).
+
+Agents use the `eas-simulator` skill from the Expo plugin (enabled in `.claude/settings.json`). In CI or a cloud agent, set `EXPO_TOKEN` to an Expo access token instead of `eas login`. The session writes `.env.eas-simulator` with a device token; it is git-ignored, never commit it. Always stop sessions when done, because they bill until stopped (115 minutes at most).
+
 ## Checks
 
 ```bash
